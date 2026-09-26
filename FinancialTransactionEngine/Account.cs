@@ -1,0 +1,62 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace FinancialTransactionEngine
+{
+   public class Account
+    {
+        // Account class implementation goes here
+        // Account Number
+        public int accountNumber { get; set; }
+
+        // Account Holder Name
+        public  string accountHolderName { get; set; }
+
+     
+        // Account Type (e.g., Savings, Checking)
+        public enum AccountType
+        {
+            Checking = 001,
+            Savings = 002,
+            Investment = 003,
+            Loan = 004
+        }
+        public AccountType type { get; set; }
+        // Account Type (e.g., Savings, Checking)
+
+        // Balance
+        private decimal balance { get; set; }
+
+        // Currency
+        public Currency currency { get; set; }
+
+        // Transaction History
+        public List<string> transactionHistory;
+
+        public Account(int accountNumber, string accountHolderName, AccountType accountType, int balance, Currency currency)
+        {
+            this.accountNumber = accountNumber;
+            this.accountHolderName = accountHolderName;
+            this.type = accountType;
+            this.balance = balance;
+            this.currency = currency;
+            // Initialize the list so you can start adding history items
+            transactionHistory = new List<string>();
+        }
+
+        // Method to add to the history
+        public void AddTransaction(string description)
+        {
+            transactionHistory.Add($"{DateTime.Now}: {description}");
+        }
+
+        // Property to view the history safely from outside the class
+        public IReadOnlyList<string> TransactionHistory => transactionHistory.AsReadOnly();
+
+
+
+
+       
+    }   
+}
