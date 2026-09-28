@@ -4,14 +4,14 @@ using System.Text;
 
 namespace FinancialTransactionEngine
 {
-   public class Account
+   public record class Account
     {
         // Account class implementation goes here
         // Account Number
-        public int accountNumber { get; set; }
+        public int AccountNumber { get; set; }
 
         // Account Holder Name
-        public  string accountHolderName { get; set; }
+        public  string AccountHolderName { get; set; }
 
      
         // Account Type (e.g., Savings, Checking)
@@ -26,13 +26,16 @@ namespace FinancialTransactionEngine
         // Account Type (e.g., Savings, Checking)
 
         // Balance
-        private decimal balance { get; set; }
+        public decimal Balance { get; set; }
 
         // Currency
-        public Currency currency { get; set; }
+        public Currency Currency { get; set; }
 
         // Transaction History
-        public List<string> transactionHistory;
+        public List<string> DepositHistory;
+
+
+
 
         public Account(int accountNumber, string accountHolderName, AccountType accountType, int balance, Currency currency)
         {
