@@ -4,16 +4,33 @@ using System.Text;
 
 namespace FinancialTransactionEngine
 {
-    public readonly struct Currency
+    public readonly record struct Currency
     {
-        // Currency struct implementation goes here
-        
-        
 
+        public string Code { get; init; }
+        public string Symbol { get; init; }
+        public string Country { get; init; }
 
-        // Value System
-        // Symbols
-        // Issuing Authority
-        
+        public Currency(string code, string symbol, string country)
+        {
+            Code = code;
+            Symbol = symbol;
+            Country = country;
+        }
+
+        // Custom Deconstruct method
+        public void Deconstruct(out string code, out string symbol)
+        {
+            code = Code;
+            symbol = Symbol;
+        }
+
+        public void Deconstruct(out string code, out string symbol, out string country)
+        {
+            code = Code;
+            symbol = Symbol;
+            country = Country;
+        }
+
     }
 }
